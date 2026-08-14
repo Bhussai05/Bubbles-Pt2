@@ -35,5 +35,14 @@ def graph_maker():
     graphs["complete"] = nx.complete_graph(N)    
     return graphs
 
+def lambda_max(A):
+    return np.max(np.linalg.eigvalsh(A))
+
+def run(A, gamma_val, seed):
+    rng_local = np.random.default_rng(seed)
+    h = np.zeros(N)
+    price_path = np.zeros(Time)
+    gbar_path = np.zeros(Time)
+    
 
 
