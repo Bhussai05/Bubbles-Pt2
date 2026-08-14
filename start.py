@@ -25,4 +25,15 @@ g_cap = 0.9 * r
 beta = 6.0
 q_max = 1.0
 
+def graph_maker():
+    k = mean_k
+    graphs = {}
+    graphs["ring (k-reg)"] = nx.watts_strogatz_graph(N, k, 0.0, seed=1)
+    graphs["small-world (WS p=0.1)"] = nx.watts_strogatz_graph(N, k, 0.1, seed=1)
+    graphs["Erdos Reyni"] = nx.gnm_random_graph(N, N * k // 2, seed=1)
+    graphs["Barabasi-Albert"] = nx.barabasi_albert_graph(N, k // 2, seed=1)    
+    graphs["complete"] = nx.complete_graph(N)    
+    return graphs
+
+
 
