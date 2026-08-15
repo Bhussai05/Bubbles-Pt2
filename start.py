@@ -52,6 +52,13 @@ def run(A, gamma_val, seed):
         g_i = np.clip(g_i, -g_cap + g_star, g_cap)        
         F_i = D / (r - g_i)
 
+        def excess(p):
+            return np.sum(q_max * np.tanh(beta * (F_i * p)/ p)) 
+    lo, hi = 0.01 * F_star, 50 * F_star
+    p_t = brentq(excess, lo, hi, xtol=1e-6)
+
+    
+
 
 
 
