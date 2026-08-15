@@ -45,7 +45,8 @@ def run(A, gamma_val, seed):
     gbar_path = np.zeros(Time)
     
     for t in range(Time):
-        ell = (1-mu) * h + ell + gamma_val * (A @ h)
+        ell = rng_local.normal(0, sigma, N)
+        h = (1-mu) * h + ell + gamma_val * (A @ h)
         h = np.clip(h, -60, 60)
 
         g_i = g_star + g_scale * np.tanh(h)
@@ -53,15 +54,20 @@ def run(A, gamma_val, seed):
         F_i = D / (r - g_i)
 
         def excess(p):
-            return np.sum(q_max * np.tanh(beta * (F_i * p)/ p)) 
+            return np.sum(q_max * np.tanh(beta * (F_i - p)/ p)) 
     lo, hi = 0.01 * F_star, 50 * F_star
     p_t = brentq(excess, lo, hi, xtol=1e-6)
+
+    price_path[t] = p_t
+    gbar_path[t] = g_i.mean()
+
+    return price_path, gbar_path
 
 
 graphs = graph_maker()
 results = {}
 
-for name, G in graphs.items:
+for name, G in graphs.items():
     A = nx.to_numpy_array(G)
     lmax = lambda_max(A)
     mean_degree = 2 * G.number_of_edges() / N
@@ -72,7 +78,7 @@ for name, G in graphs.items:
     
     results[name] = (price_path, gbar_path, lmax, critical_ratio)
 
-    
+
 
 
 
