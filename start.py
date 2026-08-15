@@ -57,7 +57,23 @@ def run(A, gamma_val, seed):
     lo, hi = 0.01 * F_star, 50 * F_star
     p_t = brentq(excess, lo, hi, xtol=1e-6)
 
+
+graphs = graph_maker()
+results = {}
+
+for name, G in graphs.items:
+    A = nx.to_numpy_array(G)
+    lmax = lambda_max(A)
+    mean_degree = 2 * G.number_of_edges() / N
+    critical_ratio = gamma * lmax / mu
+
+    price_path, gbar_path = run(A, gamma, seed = 42
+                                )
     
+    results[name] = (price_path, gbar_path, lmax, critical_ratio)
+
+    
+
 
 
 
