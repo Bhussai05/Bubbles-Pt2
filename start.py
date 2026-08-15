@@ -78,7 +78,22 @@ for name, G in graphs.items():
     
     results[name] = (price_path, gbar_path, lmax, critical_ratio)
 
-
+fig, axes = plt.subplots(2, 1, figsize=(11, 8), sharex=True)
+for name, (price_path, gbar_path, lmax, cr) in results.items():
+    axes[0].plot(price_path / F_star, label=f"{name} (λmax={lmax:.1f}, ratio={cr:.2f})", lw=1.2)
+    axes[1].plot(gbar_path, lw=1.2)
+ 
+axes[0].axhline(1.0, color="k", ls="--", lw=0.8)
+axes[0].set_ylabel("p(t) / F*")
+axes[0].set_title("Price relative to fundamental, by network topology (same N, same mean degree)")
+axes[0].legend(fontsize=8, loc="upper left")
+ 
+axes[1].axhline(g_star, color="k", ls="--", lw=0.8)
+axes[1].set_ylabel("mean belief ĝ(t)")
+axes[1].set_xlabel("time")
+axes[1].set_title("Mean growth-rate belief across agents")
+ 
+plt.tight_layout()
 
 
 
