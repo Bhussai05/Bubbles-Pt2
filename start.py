@@ -44,5 +44,10 @@ def run(A, gamma_val, seed):
     price_path = np.zeros(Time)
     gbar_path = np.zeros(Time)
     
+    for t in range(Time):
+        ell = (1-mu) * h + ell + gamma_val * (A @ h)
+        h = np.clip(h, -60, 60)
+
+        
 
 
