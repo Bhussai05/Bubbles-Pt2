@@ -48,6 +48,11 @@ def run(A, gamma_val, seed):
         ell = (1-mu) * h + ell + gamma_val * (A @ h)
         h = np.clip(h, -60, 60)
 
-        
+        g_i = g_star + g_scale * np.tanh(h)
+        g_i = np.clip(g_i, -g_cap + g_star, g_cap)        
+        F_i = D / (r - g_i)
+
+
+
 
 
